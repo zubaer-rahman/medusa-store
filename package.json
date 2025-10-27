@@ -24,7 +24,7 @@
     "docker:down": "docker compose down"
   },
   "dependencies": {
-    "@medusajs/admin-sdk": "2.10.3",
+    "@medusajs/admin-sdk": "2.11.1",
     "@medusajs/cli": "2.10.3",
     "@medusajs/framework": "2.10.3",
     "@medusajs/medusa": "^2.10.3",

@@ -2228,13 +2228,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@medusajs/admin-sdk@npm:2.10.3":
-  version: 2.10.3
-  resolution: "@medusajs/admin-sdk@npm:2.10.3"
+"@medusajs/admin-sdk@npm:2.11.1":
+  version: 2.11.1
+  resolution: "@medusajs/admin-sdk@npm:2.11.1"
   dependencies:
-    "@medusajs/admin-shared": 2.10.3
+    "@medusajs/admin-shared": 2.11.1
     zod: 3.25.76
-  checksum: 6da346a3c5343f7d86284ccdde4af55bcb3e6e7a42fee0ee979269052419dd44b5ee0a2f8efdc2233fb93aa50ea77120d27ba873e14991b0c823c4d633f30c3d
+  checksum: 7510e09ca180de9cb0a3d89b1161eeac5fc468b7a5d5b9b95155e7300838b0e67506a259c742be38a948c144acf1f396702884d41fbd281159231336864856b5
   languageName: node
   linkType: hard
 
@@ -2242,6 +2242,13 @@ __metadata:
   version: 2.10.3
   resolution: "@medusajs/admin-shared@npm:2.10.3"
   checksum: 8004cbd66b0e48e1a65258b0e3b25d9ecaba5653bba1f26e9e732635a92075d7b17221900076eee81159178dcd505243466ab4bed2b5ff1f76caf63453eb5bff
+  languageName: node
+  linkType: hard
+
+"@medusajs/admin-shared@npm:2.11.1":
+  version: 2.11.1
+  resolution: "@medusajs/admin-shared@npm:2.11.1"
+  checksum: 20a051bef1fa8e4421dad70419ffe4795929a61cdc6a4af8ee846c7d295ddb61a54f5ca1c24d84b5fb10b398f09ab6b64121ecb48edf88fd6633bc5945949991
   languageName: node
   linkType: hard
 
@@ -2962,7 +2969,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@medusajs/payment-stripe@npm:2.10.3, @medusajs/payment-stripe@npm:^2.10.3":
+"@medusajs/payment-stripe@npm:2.10.3":
   version: 2.10.3
   resolution: "@medusajs/payment-stripe@npm:2.10.3"
   dependencies:
@@ -2971,6 +2978,17 @@ __metadata:
     "@medusajs/framework": 2.10.3
     awilix: ^8.0.1
   checksum: a321b8cbecec06aa029e63d5fbbb2603a7a81703dfea9db117767c5bc3560e3371bb0a54df01748dbfce6664546ea674c03ec2d6a1a266101986336f25236faf
+  languageName: node
+  linkType: hard
+
+"@medusajs/payment-stripe@npm:^2.10.3":
+  version: 2.11.1
+  resolution: "@medusajs/payment-stripe@npm:2.11.1"
+  dependencies:
+    stripe: ^15.5.0
+  peerDependencies:
+    "@medusajs/framework": 2.11.1
+  checksum: 373da83b9e231d5457fe13c29b2ba053cda29567b18d82f7dd0e0ff6ccbcd6cdbde80c8c71b2bdbc3ea6c395f5ece5ce3ba9f241f8a543d14dcfd41a9476c25a
   languageName: node
   linkType: hard
 
@@ -10539,7 +10557,7 @@ __metadata:
 
 "fsevents@patch:fsevents@^2.3.2#~builtin<compat/fsevents>, fsevents@patch:fsevents@~2.3.2#~builtin<compat/fsevents>, fsevents@patch:fsevents@~2.3.3#~builtin<compat/fsevents>":
   version: 2.3.3
-  resolution: "fsevents@patch:fsevents@npm%3A2.3.3#~builtin<compat/fsevents>::version=2.3.3&hash=18f3a7"
+  resolution: "fsevents@patch:fsevents@npm%3A2.3.3#~builtin<compat/fsevents>::version=2.3.3&hash=df0bf1"
   dependencies:
     node-gyp: latest
   conditions: os=darwin
@@ -12374,7 +12392,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "medusa-starter-default@workspace:."
   dependencies:
-    "@medusajs/admin-sdk": 2.10.3
+    "@medusajs/admin-sdk": 2.11.1
     "@medusajs/cli": 2.10.3
     "@medusajs/framework": 2.10.3
     "@medusajs/medusa": ^2.10.3
@@ -14324,7 +14342,7 @@ __metadata:
 
 "resolve@patch:resolve@^1.1.7#~builtin<compat/resolve>, resolve@patch:resolve@^1.20.0#~builtin<compat/resolve>, resolve@patch:resolve@^1.22.8#~builtin<compat/resolve>, resolve@patch:resolve@~1.22.1#~builtin<compat/resolve>":
   version: 1.22.10
-  resolution: "resolve@patch:resolve@npm%3A1.22.10#~builtin<compat/resolve>::version=1.22.10&hash=07638b"
+  resolution: "resolve@patch:resolve@npm%3A1.22.10#~builtin<compat/resolve>::version=1.22.10&hash=c3c19d"
   dependencies:
     is-core-module: ^2.16.0
     path-parse: ^1.0.7
@@ -15376,11 +15394,11 @@ __metadata:
 
 "typescript@patch:typescript@^5.6.2#~builtin<compat/typescript>":
   version: 5.9.3
-  resolution: "typescript@patch:typescript@npm%3A5.9.3#~builtin<compat/typescript>::version=5.9.3&hash=a1c5e5"
+  resolution: "typescript@patch:typescript@npm%3A5.9.3#~builtin<compat/typescript>::version=5.9.3&hash=5786d5"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 8bb8d86819ac86a498eada254cad7fb69c5f74778506c700c2a712daeaff21d3a6f51fd0d534fe16903cb010d1b74f89437a3d02d4d0ff5ca2ba9a4660de8497
+  checksum: a5a6dc399d3761ded54192031f11d3ad5df8001c7febe3fbbc8098efcb552cdf8f2f402b3618c56dafcd04fef63dee005f4900f608e185404caedc46480539ed
   languageName: node
   linkType: hard
 
