@@ -25,6 +25,15 @@ module.exports = defineConfig({
               apiKey: process.env.STRIPE_API_KEY,
             },
           },
+          {
+            resolve: "./src/modules/payment-sslcommerz",
+            id: "sslcommerz",
+            options: {
+              store_id: process.env.SSLCOMMERZ_STORE_ID,
+              store_passwd: process.env.SSLCOMMERZ_PASS,
+              is_live: process.env.SSLCOMMERZ_IS_LIVE === "true",
+            },
+          },
         ],
       },
     },
