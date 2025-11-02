@@ -60,7 +60,10 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
       fields: [
         "id",
         "payment_collection.id",
-        "payment_collection.payment_sessions.*",
+        "payment_collection.payment_sessions.id",
+        "payment_collection.payment_sessions.provider_id",
+        "payment_collection.payment_sessions.status",
+        "payment_collection.payment_sessions.data",
         "shipping_address.*",
       ],
       filters: { id: cartId },
@@ -83,6 +86,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           "provider_id",
           "status",
           "payment_collection_id",
+          "data",
         ],
         filters: { provider_id: providerId },
       })
@@ -97,17 +101,28 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
         .send({ message: "Payment session not found for cart", cartId })
     }
 
+    console.log("Session found:", { id: session.id, status: session.status });
+    console.log("Session data:", session.data);
+    
+    // Since the payment was already processed by SSLCommerz, we need to authorize the session
     if (session.status !== "authorized") {
-      let payment=await paymentModule.authorizePaymentSession(session.id, { validated: true });
-       await capturePaymentWorkflow(req.scope)
-      .run({
-        input: {
-          payment_id: payment.id
-        }
-      })
-   
+      console.log("Authorizing payment session...");
+      try {
+        const authResult = await paymentModule.authorizePaymentSession(session.id, {
+          validated: true,
+          session_data: session.data
+        });
+        console.log("Authorization successful:", authResult);
+      } catch (authError: any) {
+        console.error("Authorization failed:", authError);
+        return res.status(500).json({ 
+          message: "Failed to authorize payment",
+          error: authError.message,
+          stack: authError.stack
+        });
+      }
     }
-
+    
     // Complete the cart using the workflow (this creates the order)
     const { result, errors } = await completeCartWorkflow(req.scope).run({
       input: { id: cartId },

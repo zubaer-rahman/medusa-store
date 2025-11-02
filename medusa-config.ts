@@ -34,6 +34,20 @@ module.exports = defineConfig({
               is_live: process.env.SSLCOMMERZ_IS_LIVE === "true",
             },
           },
+          {
+            resolve:"./src/modules/provider/my-payment",
+            id:"my-payment",
+            options: {
+              store_id: process.env.SSLCZ_STORE_ID,
+              store_password: process.env.SSLCZ_STORE_PASSWORD,
+              is_live: process.env.SSLCZ_IS_LIVE === "true",
+              success_url: process.env.SSLCZ_SUCCESS_URL || "http://localhost:8000/checkout/success",
+              fail_url: process.env.SSLCZ_FAIL_URL || "http://localhost:8000/checkout/fail",
+              cancel_url: process.env.SSLCZ_CANCEL_URL || "http://localhost:8000/checkout/cancel",
+              ipn_url: process.env.SSLCZ_IPN_URL || "http://localhost:8000/webhooks/sslcommerz",
+            }
+
+          }
         ],
       },
     },

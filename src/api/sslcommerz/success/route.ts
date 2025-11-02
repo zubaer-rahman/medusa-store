@@ -6,13 +6,11 @@ import { completeCartWorkflow,capturePaymentWorkflow } from "@medusajs/medusa/co
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const body = req.body as any
   let { value_a: cartId } = body
-  console.log(body);
-  
+
   try {
     const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
     const paymentModule = req.scope.resolve(Modules.PAYMENT) as any
     const providerId = "pp_sslcommerz_sslcommerz"
-
 
     // Fallbacks to derive cartId when value_a is missing
     if (!cartId) {
@@ -29,6 +27,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           "provider_id",
           "status",
           "payment_collection_id",
+          "data",
         ],
         filters: { provider_id: providerId },
       })
@@ -62,7 +61,10 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
       fields: [
         "id",
         "payment_collection.id",
-        "payment_collection.payment_sessions.*",
+        "payment_collection.payment_sessions.id",
+        "payment_collection.payment_sessions.provider_id",
+        "payment_collection.payment_sessions.status",
+        "payment_collection.payment_sessions.data",
         "shipping_address.*",
       ],
       filters: { id: cartId },
@@ -85,6 +87,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           "provider_id",
           "status",
           "payment_collection_id",
+          "data",
         ],
         filters: { provider_id: providerId },
       })
@@ -100,14 +103,20 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     }
 
     if (session.status !== "authorized") {
-      let payment=await paymentModule.authorizePaymentSession(session.id, { validated: true });
-       await capturePaymentWorkflow(req.scope)
-      .run({
-        input: {
-          payment_id: payment.id
-        }
-      })
-   
+      // Ensure session.data exists - it's required for PaymentSession entity
+      const sessionData = session.data || {};
+      
+      let payment = await paymentModule.authorizePaymentSession(session.id, { 
+        validated: true,
+        session_data: sessionData
+      });
+      
+      await capturePaymentWorkflow(req.scope)
+        .run({
+          input: {
+            payment_id: payment.id
+          }
+        })
     }
 
     // Complete the cart using the workflow (this creates the order)
@@ -138,3 +147,4 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
   req.body = req.query
   return POST(req, res)
 }
+

@@ -172,8 +172,8 @@ class SSLCommerzPaymentService extends AbstractPaymentProvider<SSLCommerzOptions
       ship_postcode: context?.shipping_address?.postal_code || "1000",
       ship_country: context?.shipping_address?.country_code || "BD",
       multi_card_name: "",
-
       value_a: payload?.id,
+      value_b: payload?.session_id
     };
     console.log("input:", input);
     console.log("payload:", payload);
@@ -190,20 +190,22 @@ class SSLCommerzPaymentService extends AbstractPaymentProvider<SSLCommerzOptions
       );
 
       if (response.data.status === "SUCCESS") {
+        const sessionData = {
+          url: response.data.GatewayPageURL,
+          tran_id: tran_id,
+          session_id: tran_id,
+          session_key: response.data.sessionkey,
+          amount: amountInBDT,
+          original_amount: Number(amount) / 100,
+          original_currency: currency_code,
+        };
+        
+        // Return the result with session_data
+        // The data field will be automatically saved to the payment session
         const result: InitiatePaymentOutput = {
-          session_data: {
-            url: response.data.GatewayPageURL,
-            tran_id: tran_id,
-            session_id: tran_id,
-            session_key: response.data.sessionkey,
-            amount: amountInBDT,
-            original_amount: Number(amount) / 100,
-            original_currency: currency_code,
-          },
+          session_data: sessionData,
           update_requests: [],
-          data: {
-            redirect_url: response.data.GatewayPageURL,
-          },
+          data: sessionData,  // Store session data in the data field
         } as any;
 
         this.logger_.info(
@@ -247,18 +249,13 @@ class SSLCommerzPaymentService extends AbstractPaymentProvider<SSLCommerzOptions
   async authorizePayment(
     input: AuthorizePaymentInput
   ): Promise<AuthorizePaymentOutput> {
-    // For SSLCommerz, we need to redirect to the gateway URL
+    // For SSLCommerz, once we return from the gateway, 
+    // the payment has already been processed
     const sessionData = (input as any).session_data as SSLCommerzSessionData;
 
-    if (sessionData && sessionData.url) {
-      return {
-        status: "requires_action" as any,
-        data: {
-          redirect_url: sessionData.url,
-        },
-      };
-    }
-
+    this.logger_.info(`SSLCommerz authorizePayment called with: ${JSON.stringify(input, null, 2)}`);
+    
+    // Return authorized status since payment was already processed
     return {
       status: "authorized",
       data: sessionData as any,
